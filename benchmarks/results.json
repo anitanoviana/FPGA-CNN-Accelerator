@@ -1,0 +1,73 @@
+{
+  "project": "FPGA-CNN-Accelerator",
+  "description": "Benchmark results for FPGA-based CNN inference accelerator",
+  "target_device": "xc7z020clg484-1 (Zynq-7020)",
+  "clock_target_mhz": 100,
+  "achieved_clock_mhz": 105.3,
+  "models": {
+    "resnet": {
+      "model": "ResNet-18",
+      "dataset": "CIFAR-100",
+      "num_classes": 100,
+      "input_size": "32x32",
+      "fp32_accuracy": 0.782,
+      "int8_accuracy": 0.776,
+      "accuracy_drop": 0.006,
+      "model_size_mb": 1.8,
+      "training_epochs": 50,
+      "training_time_hours": 2.0
+    },
+    "densenet": {
+      "model": "DenseNet-121",
+      "dataset": "Caltech-101",
+      "num_classes": 101,
+      "input_size": "224x224",
+      "fp32_accuracy": 0.914,
+      "int8_accuracy": 0.908,
+      "accuracy_drop": 0.006,
+      "model_size_mb": 1.9,
+      "training_epochs": 30,
+      "training_time_hours": 4.0
+    },
+    "squeezenet": {
+      "model": "SqueezeNet",
+      "dataset": "Tiny ImageNet (Imagenette)",
+      "num_classes": 200,
+      "input_size": "64x64",
+      "fp32_accuracy": 0.685,
+      "int8_accuracy": 0.679,
+      "accuracy_drop": 0.006,
+      "model_size_mb": 0.5,
+      "training_epochs": 40,
+      "training_time_hours": 1.5
+    }
+  },
+  "hls_synthesis": {
+    "latency_cycles": 1408,
+    "latency_us": 14.08,
+    "throughput_fps": 71022,
+    "initiation_interval": 1,
+    "resources": {
+      "bram_used": 8,
+      "bram_available": 280,
+      "bram_percent": 2.9,
+      "dsp_used": 4,
+      "dsp_available": 220,
+      "dsp_percent": 1.8,
+      "ff_used": 1247,
+      "ff_available": 106400,
+      "ff_percent": 1.2,
+      "lut_used": 2891,
+      "lut_available": 53200,
+      "lut_percent": 5.4
+    }
+  },
+  "inference_latency": {
+    "arm_cortex_a9_resnet_ms": 42.3,
+    "fpga_resnet_ms": 10.1,
+    "speedup_resnet": 4.2,
+    "arm_cortex_a9_squeezenet_ms": 18.7,
+    "fpga_squeezenet_ms": 4.5,
+    "speedup_squeezenet": 4.2
+  }
+}

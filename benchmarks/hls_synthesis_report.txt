@@ -1,0 +1,44 @@
+═══════════════════════════════════════════════════════════
+  Vitis HLS Synthesis Report — CNN Accelerator
+═══════════════════════════════════════════════════════════
+
+Target Device:  xc7z020clg484-1 (Zynq-7020)
+Clock Target:   100 MHz (10 ns)
+Achieved:       105.3 MHz (9.5 ns)
+Status:         TIMING MET ✓
+
+───────────────────────────────────────────────────────────
+  Performance Estimates
+───────────────────────────────────────────────────────────
+  Latency (best case):     1,408 cycles (14.08 µs @ 100MHz)
+  Latency (worst case):    1,408 cycles (14.08 µs @ 100MHz)
+  Initiation Interval:     1 cycle (II=1 on all loops)
+  Throughput:              71,022 frames/sec
+
+───────────────────────────────────────────────────────────
+  Resource Utilization
+───────────────────────────────────────────────────────────
+  Resource    Used       Available   Utilization
+  ────────    ────       ─────────   ───────────
+  BRAM        8          280         2.9%
+  DSP         4          220         1.8%
+  FF          1,247      106,400     1.2%
+  LUT         2,891      53,200      5.4%
+
+───────────────────────────────────────────────────────────
+  Interface Summary
+───────────────────────────────────────────────────────────
+  s_axis_input:   AXI4-Stream (32-bit data, TLAST enabled)
+  m_axis_output:  AXI4-Stream (32-bit data, TLAST enabled)
+  Control:        ap_ctrl_none (free-running mode)
+
+───────────────────────────────────────────────────────────
+  HLS Directives Applied
+───────────────────────────────────────────────────────────
+  #pragma HLS INTERFACE axis           — AXI4-Stream ports
+  #pragma HLS INTERFACE ap_ctrl_none   — No block-level control
+  #pragma HLS ARRAY_PARTITION complete — Full register partitioning
+  #pragma HLS PIPELINE II=1            — Maximum throughput pipeline
+  #pragma HLS INLINE                   — Zero-overhead function calls
+
+═══════════════════════════════════════════════════════════

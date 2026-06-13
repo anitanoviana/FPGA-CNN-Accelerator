@@ -1,0 +1,78 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# HLS build artifacts
+*.log
+*.jou
+*.str
+*.bit
+*.ltx
+*.xsa
+*.dcp
+*.rpt
+*.pb
+*.xdc
+
+# Vitis HLS project directories
+solution*/
+autopilot_db/
+.sim/
+csim/
+syn/
+export/
+wrap/
+/.autopilot/
+
+# Vivado project files
+*.runs/
+*.cache/
+*.hw/
+*.ip_user_files/
+*.srcs/
+*.gen/
+*.hbs/
+*.wdb
+*.pb
+webtalk/
+usage_statistics_webtalk.*
+.Xil/
+
+# Python
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+venv/
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Models (large files)
+*.h5
+*.tflite
+*.pb
+saved_model/
+checkpoints/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data
+dataset/
+*.tar.gz
+*.zip
